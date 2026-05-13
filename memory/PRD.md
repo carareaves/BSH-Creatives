@@ -16,7 +16,43 @@ Build a comprehensive brand identity kit for "Big School House" — a premium, s
 - **Fonts:** Fraunces (variable serif, weights 300–700) + DM Sans + JetBrains Mono via Google Fonts
 - **Color system:** Navy `#0F1C3F` · Cream `#FDFBF7` · Terracotta `#C25942` · Sage `#839788` (with warm neutral scale)
 
-## What's Been Implemented (Feb 2026 — v1.0)
+## What's Been Implemented (Feb 2026)
+
+### v1.0 — Initial brand kit microsite
+(see history below)
+
+### v1.1 — Downloads + AI photography + new mockups + motion (this iteration)
+
+**Backend additions (FastAPI):**
+- `GET /api/download/logo-zip` — streams ZIP with 10 logo variants × 4 formats (SVG, PNG, JPEG, GIF) + `.ase` Adobe Swatch Exchange + palette.txt + FONTS_README.txt + README.txt (~1 MB, 44 files)
+- `GET /api/download/brand-kit-pdf` — 9-spread landscape PDF (Cover, Mission/Vision, Logo, Color, Typography, Voice, Imagery, Key Messages, Back) via reportlab
+- `GET /api/download/brand-kit-pptx` — editable 16:9 PowerPoint (9 slides) via python-pptx, with all logos embedded as PNG
+- `GET /api/photography` — manifest of 6 AI-generated brand photos (id, caption, ready, url)
+- `GET /api/photography/{filename}.png` — serves cached PNG (correctly re-encoded from Nano Banana output)
+- `POST /api/photography/generate` — background-task regeneration
+
+**Brand asset toolkit (`/app/backend/brand_assets.py`):**
+- Programmatic SVG generators (schoolhouse, horizontal wordmark, vertical wordmark, monogram, app icon)
+- Adobe Swatch Exchange (.ase) binary writer
+- Logo manifest with 10 master variants
+
+**Photography (`/app/backend/photography.py`):**
+- Gemini Nano Banana integration via emergentintegrations
+- 6 photo prompts (tutor-and-student, hands-on-workbook, teacher-portrait, books-and-paper, small-group, schoolhouse-exterior)
+- Disk cache at `/app/backend/generated_photos/` — generated once at boot, served instantly afterward
+- PIL re-encode ensures `.png` extension matches true PNG bytes
+
+**Frontend new pages:**
+- `/downloads` — 3 download cards (ZIP / PDF / PPTX) with click-to-download blob handling and visual download state
+- `/for-parents` — Full landing-page mockup tuned for parent audience (reassuring tone, 4-feature grid, how-it-works, testimonial + 4-stat grid, soft CTAs)
+- `/for-teachers` — Full landing-page mockup tuned for teacher audience (dark navy hero, earnings calculator at 4/8/12 hrs/wk, professional value props, requirements list, clay CTA)
+- `/motion` — Brand-in-motion with 12-second animated brand reel (4 sequenced cards in CSS), 4 motion principles, 3 live motion presets (fade-up, letter-rise, rule-draw), motion-token code snippet
+
+**Sidebar nav expanded** from 9 → 13 items (added For Parents, For Teachers, Brand in Motion, Downloads).
+
+**Overview page**: Added "Download the kit" primary CTA in clay alongside Explore + One-page sheet.
+
+**Testing**: iteration_2.json — 100% pass on backend (10 pytest tests) and frontend.
 
 ### Pages (10 routes)
 1. **`/` Overview** — Hero with split layout, mission/vision statements, four-pillar trust grid, quick-nav cards

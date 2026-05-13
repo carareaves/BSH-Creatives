@@ -135,6 +135,17 @@ async def _generate_one(pid: str, prompt: str) -> bool:
             log.warning("No image returned for %s", pid)
             return False
         data = base64.b64decode(images[0]["data"])
+        # Nano Banana may return JPEG bytes; re-encode to true PNG so the .png
+        # extension and the image/png Content-Type match the actual payload.
+        try:
+            from io import BytesIO
+            from PIL import Image
+            im = Image.open(BytesIO(data))
+            out = BytesIO()
+            im.save(out, format="PNG", optimize=True)
+            data = out.getvalue()
+        except Exception:  # pragma: no cover - keep raw bytes if PIL fails
+            pass
         _path_for(pid).write_bytes(data)
         log.info("Generated photo %s (%d bytes)", pid, len(data))
         return True
