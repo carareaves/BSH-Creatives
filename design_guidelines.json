@@ -1,0 +1,148 @@
+{
+  "project_name": "Big School House",
+  "app_type": "brand_identity_microsite",
+  "theme": "light",
+  "archetype": "Organic & Earthy / Classic Scholarly",
+  "brand_essence": {
+    "voice": [
+      "Authoritative but warm",
+      "Scholarly",
+      "Approachable",
+      "Premium",
+      "Chic"
+    ],
+    "taglines": [
+      "Consistency is not an accident — it is the product.",
+      "The premier trusted educational platform.",
+      "In-person excellence. Screen-free focus."
+    ],
+    "keywords": [
+      "Premium",
+      "Trust",
+      "Licensed",
+      "In-person",
+      "Chic",
+      "Effortless"
+    ]
+  },
+  "typography": {
+    "heading_font": "Fraunces",
+    "body_font": "DM Sans",
+    "mono_font": "JetBrains Mono",
+    "heading_weights": [400, 500, 600],
+    "body_weights": [400, 500, 700],
+    "scale": {
+      "h1": "text-5xl md:text-6xl tracking-tight leading-none",
+      "h2": "text-3xl md:text-4xl tracking-tight leading-tight",
+      "h3": "text-2xl md:text-3xl leading-snug",
+      "h4": "text-xl font-medium",
+      "body": "text-base leading-relaxed",
+      "small": "text-sm uppercase tracking-[0.2em]"
+    }
+  },
+  "colors": {
+    "primary": {
+      "hex": "#0F1C3F",
+      "name": "Scholarly Navy",
+      "rgb": "15, 28, 63",
+      "cmyk": "100, 85, 30, 65"
+    },
+    "secondary": {
+      "hex": "#FDFBF7",
+      "name": "Warm Cream",
+      "rgb": "253, 251, 247",
+      "cmyk": "0, 1, 3, 1"
+    },
+    "accent_1": {
+      "hex": "#C25942",
+      "name": "Terracotta Clay",
+      "rgb": "194, 89, 66",
+      "cmyk": "15, 75, 75, 5"
+    },
+    "accent_2": {
+      "hex": "#839788",
+      "name": "Sage Green",
+      "rgb": "131, 151, 136",
+      "cmyk": "50, 20, 45, 10"
+    },
+    "neutral": {
+      "900": "#111827",
+      "800": "#1F2937",
+      "500": "#6B7280",
+      "100": "#F3F4F6",
+      "50": "#FDFDFD"
+    }
+  },
+  "layout_and_spacing": {
+    "spacing_scale": "p-1, p-2, p-4, p-6, p-8, p-12, p-16, p-24, p-32",
+    "container_padding": "px-6 md:px-12 lg:px-24",
+    "border_radius": "rounded-none or rounded-sm for subtle edges",
+    "grids": "Bento Grid strategy with wide gaps (gap-8 to gap-12)",
+    "alignment": "Left-align for body and dense content. Center-align only for key hero statements if balanced."
+  },
+  "components": {
+    "buttons": {
+      "primary": "bg-[#0F1C3F] text-[#FDFBF7] hover:bg-[#0F1C3F]/90 rounded-sm px-6 py-3 font-medium transition-all shadow-sm",
+      "secondary": "bg-transparent text-[#0F1C3F] border border-[#0F1C3F] hover:bg-[#FDFBF7] hover:text-[#0F1C3F] rounded-sm px-6 py-3 font-medium transition-all",
+      "accent": "bg-[#C25942] text-white hover:bg-[#C25942]/90 rounded-sm px-6 py-3 font-medium transition-all shadow-sm"
+    },
+    "cards": {
+      "base": "bg-white border border-[#0F1C3F]/10 rounded-sm p-8 shadow-sm transition-all hover:-translate-y-1 hover:shadow-md"
+    },
+    "badges": {
+      "base": "inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium uppercase tracking-wider bg-[#FDFBF7] text-[#0F1C3F] border border-[#0F1C3F]/20"
+    },
+    "navigation": {
+      "header": "sticky top-0 z-50 w-full backdrop-blur-xl bg-[#FDFBF7]/90 border-b border-[#0F1C3F]/10"
+    }
+  },
+  "media_and_imagery": {
+    "style": "Photography must feature real human connection, books, hands-on learning, warm natural lighting. No pure digital screens as subjects. Illustration style should be minimalist line art.",
+    "urls": {
+      "primary_logo": {
+        "url": "https://static.prod-images.emergentagent.com/jobs/e22ce67d-4334-458e-94eb-f56ef9edc8e0/images/522a8b1ea35a67c5420963a4a924c1bb798d15a4456df123dfe5be204c60bf69.png",
+        "description": "Minimalist chic logo featuring a one-room schoolhouse silhouette in deep navy on cream.",
+        "category": "logo"
+      },
+      "icon_logo": {
+        "url": "https://static.prod-images.emergentagent.com/jobs/e22ce67d-4334-458e-94eb-f56ef9edc8e0/images/84a1404fc42c32f7e50b1c24954d2afcb8adce06d995c183b9c3a4429a44d6aa.png",
+        "description": "Icon logo with a simple pitched roof and subtle bell.",
+        "category": "logo"
+      },
+      "hero_mockup": {
+        "url": "https://static.prod-images.emergentagent.com/jobs/e22ce67d-4334-458e-94eb-f56ef9edc8e0/images/0699ac701e53b33ff9aac3e47b85f77f1ece8535d3a59bd63a7788d2a5c02e3e.png",
+        "description": "Chic classic study room, warm optimistic lighting.",
+        "category": "hero_background"
+      },
+      "photography_1": {
+        "url": "https://images.unsplash.com/photo-1758685733907-42e9651721f5?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1MTN8MHwxfHNlYXJjaHwxfHx0ZWFjaGVyJTIwdHV0b3JpbmclMjBzdHVkZW50fGVufDB8fHx8MTc3ODY5MDkyMXww&ixlib=rb-4.1.0&q=85",
+        "description": "Teacher tutoring a young student in person.",
+        "category": "brand_photography"
+      },
+      "photography_2": {
+        "url": "https://images.pexels.com/photos/5311406/pexels-photo-5311406.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+        "description": "Students engaging in hands-on learning in a study session.",
+        "category": "brand_photography"
+      }
+    }
+  },
+  "brand_kit_sections": {
+    "overview": "Introduction to Big School House, mission, and core values.",
+    "logo": "Display primary, secondary, and icon logos. Live image representations.",
+    "color_palette": "Interactive swatches with copyable hex/RGB/CMYK values. Show primary navy, cream background, terracotta accent.",
+    "typography": "Live text scaling, displaying Fraunces for headings and DM Sans for body.",
+    "guidelines": "Do's and Don'ts visually separated (e.g., Don't stretch logo, don't use neon colors).",
+    "imagery": "Mood board format showcasing photography style (warm, in-person, organic).",
+    "social_media": "Templates for Instagram/Facebook posts demonstrating the terracotta/navy/cream color balance.",
+    "website_mockup": "Live interactive representation of the Home Page mockup using the defined UI components."
+  },
+  "instructions_to_main_agent": [
+    "Create a multi-page interactive React app for the brand kit.",
+    "Ensure 'Fraunces' and 'DM Sans' are loaded via Google Fonts in the HTML/CSS.",
+    "Apply generous spacing (p-8 to p-24) to emulate an editorial, premium look.",
+    "Use raw HTML/Tailwind for the microsite layouts to allow creative bento-grids and asymmetrical designs. Avoid relying entirely on Shadcn card wrappers if they limit creativity.",
+    "Implement the live UI component demos in the 'Website Elements' / 'Website Mockup' section using the specified styling.",
+    "Ensure all buttons, navigation items, and interactive elements have appropriate 'data-testid' attributes (e.g., data-testid='nav-overview').",
+    "Use the provided image URLs exclusively for media/logos. Do not use generic placeholders."
+  ]
+}
