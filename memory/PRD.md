@@ -110,14 +110,36 @@ Build a comprehensive brand identity kit for "Big School House" — a premium, s
 - Voice & messaging (taglines, tones, key messages)
 
 ## Prioritized Backlog
-- **P1** — Downloadable asset package (.zip with SVG logos, color .ase, font files)
-- **P1** — Live "tagline generator" tool to remix the primary tagline
-- **P2** — For Parents / For Teachers landing-page mockups (in addition to Home)
-- **P2** — Animated brand reel / hero motion preset
-- **P2** — Dark-mode variant of the kit
-- **P3** — AI-rendered photography pack (custom Big School House on-brand imagery)
+- **P1** — "Send to Canva" Helper Bundle (manual upload optimized ZIP — Canva has no push API)
+- **P2** — Animated countdown / waitlist sign-up landing page for the September 2026 launch
+- **P2** — Spanish-language version of the Instagram pre-launch kit (Miami market)
+- **P2** — Dark-mode variant of the microsite
+- **P3** — Founding-50 teacher recruitment microsite & application form
+- **P3** — Top up Universal LLM Key if photography regeneration is requested
+
+### v1.3 — Instagram Pre-Launch Content Kit (Feb 13, 2026)
+
+**Backend additions:**
+- `GET /api/instagram-kit/status` — returns `{ready, file_count}` for UI polling
+- `GET /api/download/instagram-kit` — streams ~190 MB ZIP with 222 production-ready files
+- New module `/app/backend/instagram_kit.py` (~1180 lines) — fully programmatic PIL renderer
+
+**Generated assets (all on-brand, Fraunces + DM Sans, navy/cream/clay):**
+- 20 single-image posts — 8 square (1080×1080), 8 portrait (1080×1350), 4 landscape (1080×566)
+- 20 carousel series × 5 slides (1080×1350) = 100 carousel images with cover → 3 content → end CTA
+- 20 stories (1080×1920) alternating navy/cream treatments
+- 20 Reels (1080×1920 MP4, ~5s, H.264 yuv420p) + 20 matching 1080×1920 JPEG covers
+- 20 video posts (1080×1080 MP4, ~4s, ken-burns subtle zoom + fades)
+- `POSTING_CALENDAR.txt` with captions + hashtags for every asset
+- `README.txt` with folder structure + brand voice rules
+
+**Performance / UX:**
+- Kit is pre-built in background at backend startup (~2 min wall-clock; uses 4-thread parallel video encoder)
+- Cached on disk at `/tmp/bsh_instagram_kit/.built` — subsequent downloads are instant
+- Frontend `DownloadsPage` shows live "Building kit…" state via 6s polling, then auto-unlocks
+- Schoolhouse mark rasterized once and re-used across all 222 assets via in-process cache
 
 ## Next Tasks
-- Gather user feedback on logo and palette
-- Implement downloadable asset bundle (P1)
-- Optional: Generate hero/marketing imagery via Nano Banana for original brand photography
+- (Optional) Build "Send to Canva" Helper Bundle — manual upload guide + import-ready ZIP
+- (Optional) Localize Instagram kit to Spanish for Miami-Dade bilingual audience
+- (Optional) Build the September 2026 countdown / waitlist landing page

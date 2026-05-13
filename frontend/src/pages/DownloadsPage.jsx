@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import SectionHeader from "@/components/SectionHeader";
-import { Download, FileText, FileImage, FileBox, Film, FileJson, Check, Loader2 } from "lucide-react";
+import { Download, FileText, FileImage, FileBox, Film, FileJson, Check, Loader2, Instagram } from "lucide-react";
 
 const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
 
@@ -91,6 +91,26 @@ const downloads = [
         accent: "var(--bsh-navy)",
     },
     {
+        key: "instagram-kit",
+        url: `${BACKEND_URL}/api/download/instagram-kit`,
+        statusUrl: `${BACKEND_URL}/api/instagram-kit/status`,
+        filename: "BigSchoolHouse_InstagramKit_v1.zip",
+        icon: Instagram,
+        title: "Instagram Pre-Launch Kit",
+        format: "ZIP · 180+ files · MP4 + JPEG",
+        size: "~120 MB",
+        contents: [
+            "20 single-image posts — 1:1, 4:5, and 1.91:1",
+            "20 carousel series × 5 slides (1080×1350)",
+            "20 video posts — 1080×1080 MP4, ~4s each",
+            "20 stories at 1080×1920",
+            "20 Reels (1080×1920 MP4) + matching cover graphics",
+            "POSTING_CALENDAR.txt — captions + hashtags for every asset",
+        ],
+        accent: "var(--bsh-clay)",
+        gated: true,  // requires kit to be built before download
+    },
+    {
         key: "one-pager",
         url: `/sheet`,
         filename: "—",
@@ -111,8 +131,31 @@ const downloads = [
 ];
 
 function DownloadCard({ d }) {
-    const [state, setState] = useState("idle"); // idle | downloading | done
+    const [state, setState] = useState("idle"); // idle | downloading | done | preparing
+    const [kitReady, setKitReady] = useState(!d.gated);
+    const [kitCount, setKitCount] = useState(0);
     const Icon = d.icon;
+
+    React.useEffect(() => {
+        if (!d.gated || !d.statusUrl) return;
+        let stopped = false;
+        const tick = async () => {
+            try {
+                const r = await fetch(d.statusUrl);
+                const j = await r.json();
+                if (stopped) return;
+                setKitReady(!!j.ready);
+                setKitCount(j.file_count || 0);
+                if (!j.ready) {
+                    setTimeout(tick, 6000);
+                }
+            } catch (_) {
+                if (!stopped) setTimeout(tick, 10000);
+            }
+        };
+        tick();
+        return () => { stopped = true; };
+    }, [d.gated, d.statusUrl]);
 
     const handle = async () => {
         if (d.external) {
@@ -135,6 +178,8 @@ function DownloadCard({ d }) {
             setState("idle");
         }
     };
+
+    const disabled = state === "downloading" || (d.gated && !kitReady);
 
     return (
         <article
@@ -165,16 +210,26 @@ function DownloadCard({ d }) {
                 ))}
             </ul>
 
+            {d.gated && !kitReady && (
+                <div
+                    className="mb-3 text-[0.7rem] font-mono-brand opacity-70"
+                    data-testid={`kit-status-${d.key}`}
+                >
+                    Rendering kit on first build… {kitCount > 0 ? `${kitCount} files ready` : "warming up"}
+                </div>
+            )}
+
             <button
                 onClick={handle}
-                disabled={state === "downloading"}
+                disabled={disabled}
                 className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-sm text-sm font-medium transition-all hover:-translate-y-0.5 disabled:opacity-70"
                 style={{ background: "var(--bsh-navy)", color: "var(--bsh-cream)" }}
                 data-testid={`download-btn-${d.key}`}
             >
                 {state === "downloading" && <><Loader2 size={14} className="animate-spin" /> Preparing…</>}
                 {state === "done" && <><Check size={14} /> Saved to downloads</>}
-                {state === "idle" && (d.external
+                {state === "idle" && d.gated && !kitReady && <><Loader2 size={14} className="animate-spin" /> Building kit…</>}
+                {state === "idle" && (!d.gated || kitReady) && (d.external
                     ? <><Download size={14} /> Open in new tab</>
                     : <><Download size={14} /> Download</>)}
             </button>

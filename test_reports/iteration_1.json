@@ -41,6 +41,6 @@
   "seed_data_creation": "None",
   "retest_needed": false,
   "main_agent_can_self_test": true,
-  "context_for_next_testing_agent": "Brand kit microsite is fully static React frontend (no backend integration). All 10 routes verified working at https://learn-empower-hub.preview.emergentagent.com/. Sidebar uses NavLink with isActive callback for active state. data-testid scheme: nav-{label-slug}, ai-logo-primary, ai-logo-icon, post-template-{slug}, brand-kit-sidebar, brand-kit-layout, brand-kit-main, brand-kit-footer, brand-kit-nav, mobile-nav-toggle, sidebar-logo, sidebar-sheet-link. For future regression — test mobile viewport <1024px where mobile-nav-toggle appears and sidebar hides. Clipboard testing on /color requires non-headless or permission grant.",
+  "context_for_next_testing_agent": "Brand kit microsite is fully static React frontend (no backend integration). All 10 routes verified working at https://schoolhouse-studio.preview.emergentagent.com/. Sidebar uses NavLink with isActive callback for active state. data-testid scheme: nav-{label-slug}, ai-logo-primary, ai-logo-icon, post-template-{slug}, brand-kit-sidebar, brand-kit-layout, brand-kit-main, brand-kit-footer, brand-kit-nav, mobile-nav-toggle, sidebar-logo, sidebar-sheet-link. For future regression — test mobile viewport <1024px where mobile-nav-toggle appears and sidebar hides. Clipboard testing on /color requires non-headless or permission grant.",
   "rca of the issue": "No issues found"
 }

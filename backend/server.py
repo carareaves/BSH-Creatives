@@ -104,6 +104,9 @@ async def download_brand_kit_pptx():
 # ============ Brand reel — MP4 + Lottie ============
 from brand_reel import build_brand_reel_mp4, build_brand_reel_lottie
 
+# ============ Instagram pre-launch kit ============
+from instagram_kit import build_instagram_kit_zip, get_kit_status
+
 
 @api_router.get("/download/brand-reel-mp4")
 async def download_brand_reel_mp4():
@@ -126,6 +129,23 @@ async def download_brand_reel_lottie():
         media_type="application/json",
         headers={
             "Content-Disposition": 'attachment; filename="BigSchoolHouse_BrandReel_v1.lottie.json"'
+        },
+    )
+
+
+@api_router.get("/instagram-kit/status")
+async def instagram_kit_status():
+    return get_kit_status()
+
+
+@api_router.get("/download/instagram-kit")
+async def download_instagram_kit():
+    data = await asyncio.to_thread(build_instagram_kit_zip)
+    return Response(
+        content=data,
+        media_type="application/zip",
+        headers={
+            "Content-Disposition": 'attachment; filename="BigSchoolHouse_InstagramKit_v1.zip"'
         },
     )
 
@@ -195,6 +215,8 @@ async def kickoff_photo_generation():
     asyncio.create_task(_run_generation())
     # Pre-build the brand reel MP4 (~20s) so the first download is instant
     asyncio.create_task(asyncio.to_thread(build_brand_reel_mp4))
+    # Pre-build the Instagram pre-launch kit (~2 min) so first download is instant
+    asyncio.create_task(asyncio.to_thread(build_instagram_kit_zip))
 
 
 @app.on_event("shutdown")
