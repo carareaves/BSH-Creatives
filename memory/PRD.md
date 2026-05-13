@@ -1,0 +1,70 @@
+# Big School House — Brand Identity Kit Microsite
+
+## Problem Statement
+Build a comprehensive brand identity kit for "Big School House" — a premium, subscription-based in-person tutoring platform that exclusively employs verified, degreed, licensed K-12 teachers. The kit must feel extremely trustworthy, premium, and chic — so that teachers immediately want to sign up and parents/students feel this is the solution they've been waiting for.
+
+## User Choices (verbatim)
+- **Deliverable format:** Interactive multi-page brand microsite + one-page brand sheet + live UI component demos
+- **Visual direction:** Classic & Scholarly (warm navy + cream + serif, NO harsh brass) + Warm Optimism (approachable family-friendly)
+- **Logo concept:** Clean, chic, effortless — a nod to a one-room schoolhouse, incredibly chic
+- **Website mockup:** Home page only (visual mockup)
+- **Logo generation:** Use all tools (mix of SVG-coded + AI-rendered concepts)
+
+## Architecture
+- **Frontend only:** React (CRA) + React Router v7 + Tailwind + shadcn/ui base
+- **Backend:** Unchanged FastAPI template (no API needed for static brand kit)
+- **Fonts:** Fraunces (variable serif, weights 300–700) + DM Sans + JetBrains Mono via Google Fonts
+- **Color system:** Navy `#0F1C3F` · Cream `#FDFBF7` · Terracotta `#C25942` · Sage `#839788` (with warm neutral scale)
+
+## What's Been Implemented (Feb 2026 — v1.0)
+
+### Pages (10 routes)
+1. **`/` Overview** — Hero with split layout, mission/vision statements, four-pillar trust grid, quick-nav cards
+2. **`/logo` Logo System** — Primary vertical lockup, horizontal variants (cream + navy), mark / app-icon / monogram, monochrome variants, AI concept renders, construction/clearspace guide
+3. **`/color` Color Palette** — Click-to-copy swatches (hex/RGB/CMYK), primary + secondary + warm neutral scale, usage-ratio bar (60/25/10/5)
+4. **`/typography` Typography** — Live Fraunces specimens (D1, H1–H4), DM Sans body samples, JetBrains Mono captions, pairing system cards
+5. **`/voice` Voice & Messaging** — 7 taglines, 4 audience tone do/avoid cards, 5 numbered key messages
+6. **`/imagery` Imagery** — Editorial photography moodboard (5 images), 4 style principles, line-art illustration grid
+7. **`/social` Social Templates** — Cover image with frosted overlay, 6 profile avatar sizes, 6 post templates (1080×1080), 4 story templates (1080×1920)
+8. **`/mockup` Website Mockup** — Full interactive home page mockup (browser chrome, nav, hero, trust strip, 5-tier pricing, testimonial, footer) + UI components showcase
+9. **`/guidelines` Guidelines** — 9 logo do/don't visual cards, 4 voice do/don't examples, 7 brand "quiet rules"
+10. **`/sheet` One-Page Brand Sheet** — Standalone printable summary (positioning, tagline, palette, type, key messages, print button)
+
+### Components
+- `BrandLogo.jsx` — SVG schoolhouse (pitched roof + bell + arched door) + LogoHorizontal / LogoVertical / Monogram / AppIcon
+- `Layout.jsx` — Sticky navy sidebar (desktop) / collapsing top bar (mobile) with NavLink active state in clay
+- `SectionHeader.jsx`, `CopyableSwatch.jsx`
+
+### Testing
+- All 10 routes pass at 100% success rate
+- Zero console/page errors
+- All `data-testid` attributes in place
+- Visual quality validated (navy/cream/clay palette, Fraunces serif rendering, no layout overlap)
+
+## User Personas
+- **Parents** (primary) — anxious about quality of their child's supplemental education; want a credentialed, trusted teacher
+- **Teachers** (secondary) — licensed K–12 educators seeking respected, well-paid supplemental work
+- **Students** (tertiary) — K–12 learners needing consistent in-person support
+
+## Core Requirements (Static)
+- Logo system (primary/secondary/icon/monogram/monochrome)
+- Full color palette with codes
+- Typography specimens
+- Brand guidelines (do's & don'ts)
+- Photography & illustration style
+- Social media templates
+- Home page mockup
+- Voice & messaging (taglines, tones, key messages)
+
+## Prioritized Backlog
+- **P1** — Downloadable asset package (.zip with SVG logos, color .ase, font files)
+- **P1** — Live "tagline generator" tool to remix the primary tagline
+- **P2** — For Parents / For Teachers landing-page mockups (in addition to Home)
+- **P2** — Animated brand reel / hero motion preset
+- **P2** — Dark-mode variant of the kit
+- **P3** — AI-rendered photography pack (custom Big School House on-brand imagery)
+
+## Next Tasks
+- Gather user feedback on logo and palette
+- Implement downloadable asset bundle (P1)
+- Optional: Generate hero/marketing imagery via Nano Banana for original brand photography
