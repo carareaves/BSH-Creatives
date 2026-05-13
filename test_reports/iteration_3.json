@@ -1,0 +1,40 @@
+{
+  "summary": "Iteration 3 (P1+P2 additions) verified end-to-end. Backend: 17/17 pytest tests pass. New endpoints work — GET /api/download/brand-reel-mp4 returns video/mp4 with ftyp magic at bytes 4-8, size ~1.6MB, correct Content-Disposition, second request sub-second (cached). GET /api/download/brand-reel-lottie returns application/json with fr=30, op=360, w=1920, h=1080, exactly 13 layers, correct filename. Regression: logo-zip / brand-kit-pdf / brand-kit-pptx / photography all still pass. Favicons: favicon.ico (ICO magic 00 00 01 00), favicon-16/32/48, apple-touch-icon, android-chrome-192/512, icon-maskable-512 all serve from frontend with valid PNG headers. manifest.json valid (short_name=BSH, theme_color=#0F1C3F, background=#FDFBF7). index.html now contains all favicon links, manifest ref, theme-color #0F1C3F, correct title. Frontend: sidebar (data-testid=brand-kit-sidebar) has 14 items including #11 'One-Page Sheet' (data-testid=nav-one-page-sheet) that routes to /sheet; /sheet correctly renders WITHOUT the Layout/sidebar (by design). /downloads renders all 6 cards in 3-col grid (download-card-{logo-zip,kit-pdf,kit-pptx,reel-mp4,reel-lottie,one-pager}); one-pager button shows 'Open in new tab' and opens /sheet in new tab; reel-lottie download fires with filename BigSchoolHouse_BrandReel_v1.lottie.json.",
+  "backend_issues": {
+    "critical": [],
+    "minor": []
+  },
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": [],
+    "operational_notes": [
+      {
+        "component": "public/index.html",
+        "issue": "Webpack dev server (yarn start) had cached the prior public/index.html in memory and was serving the OLD HTML (no favicon links, theme-color #000000, description 'A product of emergent.sh'). Test #17 (TestFrontendAssets::test_index_html_has_favicon_and_theme) initially FAILED for this reason. A `supervisorctl restart frontend` cleared the cache and the new HTML with favicon links + theme #0F1C3F is now served correctly. All 17 tests passed after restart. Main agent should be aware: CRA dev server requires a frontend restart when public/index.html changes (hot reload covers /src but not /public). Production builds are unaffected.",
+        "priority": "INFO"
+      }
+    ]
+  },
+  "test_report_links": [
+    "/app/backend/tests/test_brand_kit.py",
+    "/app/test_reports/pytest/pytest_results.xml"
+  ],
+  "action_items": [],
+  "critical_code_review_comments": [
+    "server.py startup hook fires asyncio.create_task(asyncio.to_thread(build_brand_reel_mp4)) which is correct — first user request to /api/download/brand-reel-mp4 was already cached by the time tests ran.",
+    "Lottie JSON test confirms exact spec: 13 layers, 30fps, 360 frames (=12s), 1920x1080.",
+    "MP4 size on disk ~1.6MB — within 1-2MB spec band; ftyp box present.",
+    "Carry-over from iter-2 (NOT a regression): /api/photography/{id}.png still serves JPEG bytes with image/png content-type. Already documented in iteration_2.json; no new action required this round."
+  ],
+  "updated_files": [
+    "/app/backend/tests/test_brand_kit.py"
+  ],
+  "success_rate": {"backend": "100%", "frontend": "100%"},
+  "test_credentials": "none required",
+  "seed_data_creation": "none",
+  "retest_needed": false,
+  "main_agent_can_self_test": true,
+  "context_for_next_testing_agent": "Run: pytest /app/backend/tests/test_brand_kit.py -v. 17 tests, ~11s. Suite now covers: status, logo-zip (ZIP structure + 10x4 variants), brand-kit-pdf, brand-kit-pptx, photography (manifest + serve + 404 + generate kick-off), brand-reel-mp4 (ftyp + size + cache speed), brand-reel-lottie (fr/op/w/h/13 layers), favicons (ico + 7 PNGs), manifest.json, index.html head tags. IMPORTANT GOTCHA: CRA dev server caches public/index.html — if a future iteration modifies public/* and tests fail with stale HTML, run `sudo supervisorctl restart frontend && sleep 25` first. Photography JPEG-as-PNG content-type mismatch from iter-2 is still present but acknowledged.",
+  "rca_of_the_issue": "Initial failure of test_index_html_has_favicon_and_theme — RCA: webpack-dev-server loads public/index.html once at boot and caches the in-memory template. The frontend process had been running since before the favicon edits, so the served HTML was stale (theme-color #000000, no favicon links). Mitigation applied: sudo supervisorctl restart frontend. After restart, served HTML matches /app/frontend/public/index.html exactly (favicon.ico/16/32/180 + manifest + theme #0F1C3F + title). All 17 tests pass."
+}

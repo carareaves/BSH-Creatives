@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import SectionHeader from "@/components/SectionHeader";
-import { Download, FileText, FileImage, FileBox, Check, Loader2 } from "lucide-react";
+import { Download, FileText, FileImage, FileBox, Film, FileJson, Check, Loader2 } from "lucide-react";
 
 const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
 
@@ -56,6 +56,58 @@ const downloads = [
         ],
         accent: "var(--bsh-sage)",
     },
+    {
+        key: "reel-mp4",
+        url: `${BACKEND_URL}/api/download/brand-reel-mp4`,
+        filename: "BigSchoolHouse_BrandReel_v1.mp4",
+        icon: Film,
+        title: "Brand Reel — MP4",
+        format: "MP4 · 1080p · 12s · H.264",
+        size: "~1.6 MB",
+        contents: [
+            "12-second sequenced brand reel",
+            "1920 × 1080 · 30 fps · loops cleanly",
+            "Drop-in for paid social, retargeting, splash screens",
+            "Editorial crossfades, no harsh cuts",
+            "Real Fraunces type, not a substitute",
+        ],
+        accent: "var(--bsh-clay)",
+    },
+    {
+        key: "reel-lottie",
+        url: `${BACKEND_URL}/api/download/brand-reel-lottie`,
+        filename: "BigSchoolHouse_BrandReel_v1.lottie.json",
+        icon: FileJson,
+        title: "Brand Reel — Lottie JSON",
+        format: "JSON · vector · 13 layers",
+        size: "~30 KB",
+        contents: [
+            "Bodymovin / Lottie JSON · scales infinitely",
+            "Drop into After Effects, Figma, web (lottie-web)",
+            "Same 12-second sequence as the MP4",
+            "Editable colors, text, and timing per layer",
+            "Tiny payload for the iOS / Android app splash",
+        ],
+        accent: "var(--bsh-navy)",
+    },
+    {
+        key: "one-pager",
+        url: `/sheet`,
+        filename: "—",
+        icon: FileText,
+        title: "One-Page Brand Sheet",
+        format: "Web · print to PDF",
+        size: "—",
+        contents: [
+            "Single printable page summarising the kit",
+            "Positioning · palette · type · key messages",
+            "Designed to print on Letter / A4",
+            "Open and hit ⌘+P / Ctrl+P",
+            "Perfect for handoff to print vendors",
+        ],
+        accent: "var(--bsh-sage)",
+        external: true,  // opens in new tab to /sheet
+    },
 ];
 
 function DownloadCard({ d }) {
@@ -63,6 +115,10 @@ function DownloadCard({ d }) {
     const Icon = d.icon;
 
     const handle = async () => {
+        if (d.external) {
+            window.open(d.url, "_blank", "noopener,noreferrer");
+            return;
+        }
         setState("downloading");
         try {
             const res = await fetch(d.url);
@@ -118,7 +174,9 @@ function DownloadCard({ d }) {
             >
                 {state === "downloading" && <><Loader2 size={14} className="animate-spin" /> Preparing…</>}
                 {state === "done" && <><Check size={14} /> Saved to downloads</>}
-                {state === "idle" && <><Download size={14} /> Download</>}
+                {state === "idle" && (d.external
+                    ? <><Download size={14} /> Open in new tab</>
+                    : <><Download size={14} /> Download</>)}
             </button>
         </article>
     );

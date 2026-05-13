@@ -101,6 +101,35 @@ async def download_brand_kit_pptx():
     )
 
 
+# ============ Brand reel — MP4 + Lottie ============
+from brand_reel import build_brand_reel_mp4, build_brand_reel_lottie
+
+
+@api_router.get("/download/brand-reel-mp4")
+async def download_brand_reel_mp4():
+    path = await asyncio.to_thread(build_brand_reel_mp4)
+    data = path.read_bytes()
+    return Response(
+        content=data,
+        media_type="video/mp4",
+        headers={
+            "Content-Disposition": 'attachment; filename="BigSchoolHouse_BrandReel_v1.mp4"'
+        },
+    )
+
+
+@api_router.get("/download/brand-reel-lottie")
+async def download_brand_reel_lottie():
+    data = await asyncio.to_thread(build_brand_reel_lottie)
+    return Response(
+        content=data,
+        media_type="application/json",
+        headers={
+            "Content-Disposition": 'attachment; filename="BigSchoolHouse_BrandReel_v1.lottie.json"'
+        },
+    )
+
+
 # ============ Photography (Nano Banana) ============
 from photography import (
     list_photos as ph_list,
@@ -164,6 +193,8 @@ logger = logging.getLogger(__name__)
 async def kickoff_photo_generation():
     # Generate brand photography on first boot in the background — non-blocking
     asyncio.create_task(_run_generation())
+    # Pre-build the brand reel MP4 (~20s) so the first download is instant
+    asyncio.create_task(asyncio.to_thread(build_brand_reel_mp4))
 
 
 @app.on_event("shutdown")

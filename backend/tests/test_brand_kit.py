@@ -120,3 +120,101 @@ class TestPhotography:
         r = requests.post(f"{API}/photography/generate", timeout=15)
         assert r.status_code == 200
         assert r.json().get("status") == "generation_started"
+
+
+
+# ---------- Brand reel: MP4 ----------
+import json
+import time
+
+
+class TestBrandReelMP4:
+    def test_mp4_endpoint(self):
+        r = requests.get(f"{API}/download/brand-reel-mp4", timeout=180)
+        assert r.status_code == 200
+        ct = r.headers.get("content-type", "")
+        assert ct.startswith("video/mp4"), ct
+        assert "BigSchoolHouse_BrandReel_v1.mp4" in r.headers.get("content-disposition", "")
+        # ftyp box check — MP4 magic at bytes 4-8
+        assert r.content[4:8] == b"ftyp", f"Bad MP4 ftyp header: {r.content[:12]!r}"
+        # Spec: roughly 1-2 MB
+        size = len(r.content)
+        assert 500_000 < size < 5_000_000, f"MP4 size out of expected range: {size}"
+
+    def test_mp4_cached_fast_second_request(self):
+        # First request (might be slow first-build path or already cached)
+        t0 = time.time()
+        r1 = requests.get(f"{API}/download/brand-reel-mp4", timeout=180)
+        assert r1.status_code == 200
+        # Second request — should be cached and fast
+        t1 = time.time()
+        r2 = requests.get(f"{API}/download/brand-reel-mp4", timeout=60)
+        t2 = time.time()
+        assert r2.status_code == 200
+        assert len(r2.content) == len(r1.content)
+        second_elapsed = t2 - t1
+        # Sub-second is the spec; allow generous 10s for network jitter on preview ingress
+        assert second_elapsed < 10, f"Second MP4 request too slow: {second_elapsed:.2f}s"
+
+
+# ---------- Brand reel: Lottie JSON ----------
+class TestBrandReelLottie:
+    def test_lottie_endpoint(self):
+        r = requests.get(f"{API}/download/brand-reel-lottie", timeout=60)
+        assert r.status_code == 200
+        assert r.headers.get("content-type", "").startswith("application/json")
+        assert "BigSchoolHouse_BrandReel_v1.lottie.json" in r.headers.get("content-disposition", "")
+        data = r.json()
+        # Lottie required fields per spec
+        assert data.get("fr") == 30, f"fr expected 30, got {data.get('fr')}"
+        assert data.get("op") == 360, f"op expected 360, got {data.get('op')}"
+        assert data.get("w") == 1920, f"w expected 1920, got {data.get('w')}"
+        assert data.get("h") == 1080, f"h expected 1080, got {data.get('h')}"
+        layers = data.get("layers")
+        assert isinstance(layers, list)
+        assert len(layers) == 13, f"Expected 13 layers, got {len(layers)}"
+
+
+# ---------- Frontend static assets (favicons / manifest) ----------
+FRONTEND_URL = BASE_URL  # frontend served from same host (different upstream)
+
+
+class TestFrontendAssets:
+    def test_favicon_ico(self):
+        r = requests.get(f"{FRONTEND_URL}/favicon.ico", timeout=30)
+        assert r.status_code == 200
+        # .ico magic: 00 00 01 00
+        assert r.content[:4] == b"\x00\x00\x01\x00", f"Bad ICO header: {r.content[:8]!r}"
+
+    def test_favicon_pngs(self):
+        for name in ["favicon-16x16.png", "favicon-32x32.png", "favicon-48x48.png",
+                     "apple-touch-icon.png", "android-chrome-192x192.png",
+                     "android-chrome-512x512.png", "icon-maskable-512.png"]:
+            r = requests.get(f"{FRONTEND_URL}/{name}", timeout=30)
+            assert r.status_code == 200, f"{name} -> {r.status_code}"
+            assert r.content[:8] == b"\x89PNG\r\n\x1a\n", f"{name} bad PNG header"
+
+    def test_manifest_json(self):
+        r = requests.get(f"{FRONTEND_URL}/manifest.json", timeout=30)
+        assert r.status_code == 200
+        m = r.json()
+        assert m.get("short_name") == "BSH"
+        assert "Big School House" in m.get("name", "")
+        assert m.get("theme_color") == "#0F1C3F"
+        assert m.get("background_color") == "#FDFBF7"
+        icons = m.get("icons", [])
+        assert len(icons) >= 3
+        for ic in icons:
+            assert "src" in ic and "sizes" in ic and "type" in ic
+
+    def test_index_html_has_favicon_and_theme(self):
+        r = requests.get(f"{FRONTEND_URL}/", timeout=30)
+        assert r.status_code == 200
+        html = r.text
+        assert "favicon.ico" in html
+        assert "favicon-16x16.png" in html
+        assert "favicon-32x32.png" in html
+        assert "apple-touch-icon.png" in html
+        assert "manifest.json" in html
+        assert "#0F1C3F" in html
+        assert "Big School House" in html
