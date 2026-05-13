@@ -52,7 +52,24 @@ Build a comprehensive brand identity kit for "Big School House" — a premium, s
 
 **Overview page**: Added "Download the kit" primary CTA in clay alongside Explore + One-page sheet.
 
-**Testing**: iteration_2.json — 100% pass on backend (10 pytest tests) and frontend.
+### v1.2 — Brand reel exports + favicons + sheet in sidebar (this iteration)
+
+**Backend additions:**
+- `GET /api/download/brand-reel-mp4` — 12-second 1920×1080 H.264 MP4 (~1.6 MB) rendered via PIL + imageio-ffmpeg; pre-built on startup and cached on disk
+- `GET /api/download/brand-reel-lottie` — Bodymovin / Lottie JSON (~30 KB, 13 vector layers, 30fps, 360 frames)
+- `/app/backend/brand_reel.py` — frame-by-frame renderer using bundled Fraunces & DM Sans TTFs
+- `/app/backend/favicons.py` — generates favicons from the schoolhouse SVG at every required size
+
+**Frontend additions:**
+- `/sheet` is now in the sidebar as nav item #11 — "One-Page Sheet"
+- `/downloads` page now shows **6 download cards** (added: Brand Reel MP4, Brand Reel Lottie JSON, One-Page Sheet)
+- The One-Page Sheet card uses "Open in new tab" affordance instead of download
+- `public/index.html` now references favicon.ico, favicon-16x16, favicon-32x32, apple-touch-icon-180, manifest.json
+- `public/manifest.json` — PWA manifest with theme-color `#0F1C3F`, background `#FDFBF7`, all icon sizes
+- `public/favicon.ico` (multi-resolution 16/32/48) plus PNG variants up to 512×512 (including maskable)
+- All favicons sourced from the schoolhouse-on-navy app-icon SVG — consistent across browser tabs, iOS home screen, and Android PWAs
+
+**Testing:** iteration_3.json — 17/17 backend pytest tests pass; frontend 100%.
 
 ### Pages (10 routes)
 1. **`/` Overview** — Hero with split layout, mission/vision statements, four-pillar trust grid, quick-nav cards
