@@ -15,6 +15,7 @@ import MotionPage from "@/pages/MotionPage";
 import GuidelinesPage from "@/pages/GuidelinesPage";
 import DownloadsPage from "@/pages/DownloadsPage";
 import SheetPage from "@/pages/SheetPage";
+import LiveWebsitePage from "@/pages/LiveWebsitePage";
 
 function App() {
     return (
@@ -35,6 +36,7 @@ function App() {
                         <Route path="/motion" element={<MotionPage />} />
                         <Route path="/guidelines" element={<GuidelinesPage />} />
                         <Route path="/downloads" element={<DownloadsPage />} />
+                        <Route path="/live-website" element={<LiveWebsitePage />} />
                     </Route>
                     <Route path="/sheet" element={<SheetPage />} />
                 </Routes>

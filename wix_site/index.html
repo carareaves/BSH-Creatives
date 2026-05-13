@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Big School House — Real teachers. In person. Every week.</title>
+<meta name="description" content="A subscription-based, in-person tutoring platform connecting verified, degreed teachers with families. Premium, screen-free, curriculum-driven." />
+<meta property="og:title" content="Big School House — Real teachers. In person. Every week." />
+<meta property="og:description" content="The premier trusted educational platform. Licensed teachers, hands-on curriculum, consistent weekly sessions." />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://www.bigschoolhouse.com/" />
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body data-testid="page-home">
+
+<!-- ============ NAV ============ -->
+<header class="nav" data-testid="site-nav">
+  <div class="container nav-inner">
+    <a href="index.html" class="brand" data-testid="brand-logo">
+      <svg width="34" height="34" viewBox="0 0 64 64" aria-hidden="true" style="color:var(--bsh-navy)">
+        <g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round">
+          <path d="M8 30 L32 12 L56 30" />
+          <path d="M14 30 V54 H50 V30" />
+          <path d="M28 54 V40 H36 V54" />
+          <circle cx="44" cy="20" r="1.6" fill="currentColor" stroke="none" />
+        </g>
+      </svg>
+      Big School House
+    </a>
+    <nav class="nav-links">
+      <a href="index.html" class="is-active" data-testid="nav-home">Home</a>
+      <a href="about.html" data-testid="nav-about">About</a>
+      <a href="parents.html" data-testid="nav-parents">For Parents</a>
+      <a href="teachers.html" data-testid="nav-teachers">For Teachers</a>
+    </nav>
+    <a href="parents.html#join" class="nav-cta" data-testid="nav-cta">Join the waitlist</a>
+    <button class="menu-toggle" data-menu-toggle aria-label="Open menu" aria-expanded="false" data-testid="mobile-menu-toggle">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+    </button>
+  </div>
+  <div class="mobile-panel" data-mobile-panel>
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="parents.html">For Parents</a>
+    <a href="teachers.html">For Teachers</a>
+    <a href="parents.html#join">Join the waitlist</a>
+  </div>
+</header>
+
+<!-- ============ HERO ============ -->
+<section class="hero">
+  <div class="container hero-grid">
+    <div data-reveal>
+      <span class="eyebrow">Launching Miami-Dade · Fall 2026</span>
+      <h1>Real teachers.<br/>In person. <em>Every week.</em></h1>
+      <p class="lead">Big School House is a subscription-based platform that connects verified, degreed teachers with families for in-person tutoring — built around a real curriculum, real relationships, and real academic mastery.</p>
+      <div style="display:flex; gap:1rem; flex-wrap:wrap; margin-top:2.25rem;">
+        <a href="parents.html#join" class="btn btn-primary" data-testid="hero-cta-parents">Find a teacher →</a>
+        <a href="teachers.html#apply" class="btn btn-secondary" data-testid="hero-cta-teachers">Teach with us</a>
+      </div>
+      <div class="hero-stats">
+        <div class="hero-stat"><span class="num">$65–70</span><span class="lbl">Per hour to teachers</span></div>
+        <div class="hero-stat"><span class="num">5 Tiers</span><span class="lbl">$145 – $580 / mo</span></div>
+        <div class="hero-stat"><span class="num">100%</span><span class="lbl">Verified, licensed</span></div>
+      </div>
+    </div>
+    <div class="hero-media" data-reveal>
+      <img src="https://static.prod-images.emergentagent.com/jobs/e22ce67d-4334-458e-94eb-f56ef9edc8e0/images/0699ac701e53b33ff9aac3e47b85f77f1ece8535d3a59bd63a7788d2a5c02e3e.png" alt="A licensed teacher tutoring a student in a warm, classic study room with books and natural light." />
+    </div>
+  </div>
+</section>
+
+<!-- ============ TRUST STRIP ============ -->
+<section style="padding: 0 0 2rem;">
+  <div class="container">
+    <div class="trust-strip">
+      <div class="trust-item"><svg class="ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2 4 6v6c0 5 3.5 9 8 10 4.5-1 8-5 8-10V6l-8-4Z"/><path d="m9 12 2 2 4-4"/></svg><span>Licensed & background-checked</span></div>
+      <div class="trust-item"><svg class="ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l9-8 9 8"/><path d="M9 22V12h6v10"/></svg><span>In person, every session</span></div>
+      <div class="trust-item"><svg class="ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/></svg><span>Real workbook & textbook</span></div>
+      <div class="trust-item"><svg class="ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg><span>Same teacher, every week</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PREMISE / WHY ============ -->
+<section class="section-alt">
+  <div class="container two-col">
+    <div data-reveal>
+      <span class="eyebrow">The Premise</span>
+      <h2>Pencils are disappearing. We're bringing them back.</h2>
+      <p class="lead">Most children in American schools spend their days clicking through multiple-choice questions on a screen. Textbooks are going digital. The hands-on, structured, relationship-driven instruction that produces genuine academic mastery has been quietly eroding.</p>
+      <p>Big School House is built around the opposite belief — that a real teacher, a real book, and a real weekly relationship is still the most powerful learning combination ever invented.</p>
+      <a href="about.html" class="btn btn-secondary mt-2" data-testid="cta-about">Read our story →</a>
+    </div>
+    <img src="https://images.pexels.com/photos/5311406/pexels-photo-5311406.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940" alt="Students engaged in hands-on learning with a teacher." data-reveal />
+  </div>
+</section>
+
+<!-- ============ HOW IT WORKS ============ -->
+<section>
+  <div class="container">
+    <div class="section-head" data-reveal>
+      <span class="eyebrow">How it works</span>
+      <h2>As frictionless as a subscription.<br/>As trustworthy as a school.</h2>
+    </div>
+    <div class="steps">
+      <div class="step" data-reveal>
+        <h3>Choose your tier</h3>
+        <p>Pick from five subscription tiers based on how often your student needs to meet. Order their grade-level workbook and textbook directly through the platform.</p>
+      </div>
+      <div class="step" data-reveal>
+        <h3>Get matched</h3>
+        <p>We auto-match your family with 2–3 verified teachers whose travel radius covers your home and whose availability aligns. You see credentials, photos, experience.</p>
+      </div>
+      <div class="step" data-reveal>
+        <h3>Meet weekly, in person</h3>
+        <p>Your teacher arrives at your home. They review last week's homework, introduce new material, and assign next week's study — same teacher, every visit.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TIERS PREVIEW ============ -->
+<section class="section-alt">
+  <div class="container">
+    <div class="section-head" data-reveal>
+      <span class="eyebrow">Subscription Tiers</span>
+      <h2>Five tiers. One curriculum. Pick the cadence that fits.</h2>
+      <p class="lead">From light supplementation to full immersion. All tiers include the same verified teacher, the same curriculum, and the same milestone assessments every 3 months.</p>
+    </div>
+    <div class="tiers">
+      <div class="tier" data-reveal>
+        <span class="num">Tier 01</span>
+        <h3>Foundation</h3>
+        <div><span class="price-num">$145</span><div class="price-sub">/ mo · K–8</div></div>
+        <ul><li>2 × month</li><li>60-min sessions</li><li>Light reinforcement</li></ul>
+      </div>
+      <div class="tier" data-reveal>
+        <span class="num">Tier 02</span>
+        <h3>Scholar</h3>
+        <div><span class="price-num">$210</span><div class="price-sub">/ mo · K–8</div></div>
+        <ul><li>2–3 × month</li><li>60–90 min</li><li>Deeper dives</li></ul>
+      </div>
+      <div class="tier featured" data-reveal>
+        <span class="badge">Most chosen</span>
+        <span class="num">Tier 03</span>
+        <h3>Builder</h3>
+        <div><span class="price-num">$280</span><div class="price-sub">/ mo · K–8</div></div>
+        <ul><li>Weekly cadence</li><li>60-min sessions</li><li>Strong routine</li></ul>
+      </div>
+      <div class="tier" data-reveal>
+        <span class="num">Tier 04</span>
+        <h3>Intensive</h3>
+        <div><span class="price-num">$410</span><div class="price-sub">/ mo · K–8</div></div>
+        <ul><li>4–6 × month</li><li>60–90 min</li><li>Sustained momentum</li></ul>
+      </div>
+      <div class="tier" data-reveal>
+        <span class="num">Tier 05</span>
+        <h3>Full Immersion</h3>
+        <div><span class="price-num">$540</span><div class="price-sub">/ mo · K–8</div></div>
+        <ul><li>2 × week</li><li>60-min sessions</li><li>Academic coach</li></ul>
+      </div>
+    </div>
+    <div style="text-align:center; margin-top:2.5rem;">
+      <a href="parents.html#tiers" class="btn btn-primary" data-testid="cta-see-pricing">See full pricing & high-school rates →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ QUOTE / DARK ============ -->
+<section class="section-dark">
+  <div class="container quote-block" data-reveal>
+    <blockquote>“Consistency is not an accident — it is the product. A student who sees the same credentialed professional every week, working through the same curriculum, builds a real academic relationship.”</blockquote>
+    <cite>— The Big School House Premise</cite>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section>
+  <div class="container">
+    <div class="section-head center" data-reveal>
+      <span class="eyebrow">Frequently Asked</span>
+      <h2>Everything you'd want to know.</h2>
+    </div>
+    <div class="faq">
+      <details class="faq-item" data-testid="faq-1">
+        <summary>What makes Big School House different from other tutoring services?<span class="plus">+</span></summary>
+        <div class="answer">Every teacher is a degreed, licensed educator who has taught at a public, charter, or accredited private school within the last five years. Every session is in person. Every student works from a physical workbook and textbook. We don't do gig-economy, we don't do screens, and we don't do interchangeable sessions.</div>
+      </details>
+      <details class="faq-item" data-testid="faq-2">
+        <summary>Where are sessions held?<span class="plus">+</span></summary>
+        <div class="answer">Sessions take place in your home (or another location of your choosing). Teachers set their own travel radius — 5, 10, 15, or 20 miles — and we only match you with teachers whose radius covers your zip code.</div>
+      </details>
+      <details class="faq-item" data-testid="faq-3">
+        <summary>When are you launching?<span class="plus">+</span></summary>
+        <div class="answer">We're launching in Miami-Dade and Broward County, Florida for the September 2026 school year. We're recruiting and verifying a pool of 50 teachers before onboarding our first 100–200 founding families.</div>
+      </details>
+      <details class="faq-item" data-testid="faq-4">
+        <summary>What ages and subjects do you cover?<span class="plus">+</span></summary>
+        <div class="answer">We support grades K–12. For K–7 students, we use a grade-level workbook + textbook combo. For high school, we work by subject — Algebra I, Biology, U.S. History, etc. — matched precisely to the student's current coursework.</div>
+      </details>
+      <details class="faq-item" data-testid="faq-5">
+        <summary>How is this priced?<span class="plus">+</span></summary>
+        <div class="answer">Five subscription tiers, ranging from $145/month (Foundation) to $580/month (Full Immersion, high school). Pricing is transparent, set by the platform, and never negotiated. See the full breakdown on the <a href="parents.html#tiers">Parents page</a>.</div>
+      </details>
+      <details class="faq-item" data-testid="faq-6">
+        <summary>How do I become a teacher with Big School House?<span class="plus">+</span></summary>
+        <div class="answer">We're currently recruiting our founding pool of 50 teachers for the Miami launch. Visit the <a href="teachers.html">For Teachers page</a> to learn about pay, autonomy, and the verification process.</div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CTA STRIP ============ -->
+<section style="padding:0;">
+  <div class="cta-strip">
+    <h2>Founding-family applications are open.</h2>
+    <p>Be among the first 100–200 families in Miami-Dade and Broward. Founding founders get direct contact with our team after every session for the first 60 days.</p>
+    <div style="display:flex; gap:1rem; justify-content:center; flex-wrap:wrap;">
+      <a href="parents.html#join" class="btn btn-primary" data-testid="cta-strip-parents">Apply as a family →</a>
+      <a href="teachers.html#apply" class="btn btn-secondary" style="background:transparent; color:var(--bsh-cream); border-color:var(--bsh-cream);">Apply as a teacher</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand-line">
+          <svg width="32" height="32" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"><path d="M8 30 L32 12 L56 30"/><path d="M14 30 V54 H50 V30"/><path d="M28 54 V40 H36 V54"/><circle cx="44" cy="20" r="1.6" fill="currentColor" stroke="none"/></g></svg>
+          Big School House
+        </div>
+        <p style="margin-top:1rem; max-width:34ch;">The premier trusted educational platform. In-person excellence. Screen-free focus.</p>
+      </div>
+      <div>
+        <h4>Explore</h4>
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="parents.html">For Parents</a>
+        <a href="teachers.html">For Teachers</a>
+      </div>
+      <div>
+        <h4>Launch</h4>
+        <a href="#">Miami-Dade, FL</a>
+        <a href="#">Broward County, FL</a>
+        <a href="#">September 2026</a>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <a href="mailto:hello@bigschoolhouse.com">hello@bigschoolhouse.com</a>
+        <a href="parents.html#join">Family waitlist</a>
+        <a href="teachers.html#apply">Teacher applications</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span id="yr">2026</span> Big School House. All rights reserved.</span>
+      <span>Crafted with reverence for the classroom.</span>
+    </div>
+  </div>
+</footer>
+
+<script>document.getElementById('yr').textContent = new Date().getFullYear();</script>
+<script src="script.js"></script>
+</body>
+</html>

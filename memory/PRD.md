@@ -117,7 +117,34 @@ Build a comprehensive brand identity kit for "Big School House" — a premium, s
 - **P2** — Dark-mode variant of the kit
 - **P3** — AI-rendered photography pack (custom Big School House on-brand imagery)
 
+### v1.3 — Wix-ready marketing website (Feb 2026)
+
+**New deliverable:** Four-page marketing site built from the brand kit, designed for GitHub → Wix publishing.
+
+**Files added (`/app/wix_site/`):**
+- `index.html` — Home (hero, premise, how-it-works, 5-tier preview, FAQ × 6)
+- `about.html` — Story, mission, values, launch plan, FAQ × 6
+- `parents.html` — Full pricing tiers + add-ons, safety/verification, session flow, FAQ × 8
+- `teachers.html` — Pay breakdown, full income example table, autonomy, verification, FAQ × 8
+- `styles.css` — Shared stylesheet (brand colors, Fraunces + DM Sans, full component library)
+- `script.js` — Mobile nav toggle + scroll reveal
+- `README.md` — Wix push instructions (3 options: Studio Custom Code, Velo, Headless)
+- Files mirrored to `/app/frontend/public/wix-site/` for live preview
+
+**Brand kit integration:**
+- New route `/live-website` in React app (`LiveWebsitePage.jsx`)
+- Tabbed iframe preview of all 4 pages
+- "Open full-screen" + "Copy path" + "View site directly" actions
+- Push-to-Wix 3-step guide card
+- Sidebar nav updated with "12 · Live Website" entry
+
+**Verified:**
+- All 4 HTML pages serve 200 OK at `/wix-site/*.html`
+- Hero, pricing tiers, income table, FAQ accordions render correctly
+- Brand colors, typography, and imagery all consistent with `design_guidelines.json`
+
 ## Next Tasks
-- Gather user feedback on logo and palette
-- Implement downloadable asset bundle (P1)
-- Optional: Generate hero/marketing imagery via Nano Banana for original brand photography
+- Optional: replace `mailto:` CTAs with Wix Forms or a simple backend lead-capture endpoint
+- Optional: add a "Privacy" and "Terms" page for Wix-ready completeness
+- Optional: SEO meta refinement + sitemap.xml + robots.txt for the marketing site
+- Push to GitHub via the "Save to GitHub" feature in the Emergent chat

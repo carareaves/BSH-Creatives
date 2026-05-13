@@ -17,6 +17,7 @@ const navItems = [
     { to: "/motion", label: "Brand in Motion", num: "09" },
     { to: "/guidelines", label: "Guidelines", num: "10" },
     { to: "/sheet", label: "One-Page Sheet", num: "11" },
+    { to: "/live-website", label: "Live Website", num: "12" },
     { to: "/downloads", label: "Downloads", num: "↓" },
 ];
 
