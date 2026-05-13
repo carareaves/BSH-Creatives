@@ -38,6 +38,15 @@ export default function Overview() {
                         </p>
                         <div className="mt-12 flex flex-wrap gap-3">
                             <Link
+                                to="/downloads"
+                                className="inline-flex items-center gap-2 px-7 py-3.5 rounded-sm text-sm font-medium transition-all hover:-translate-y-0.5"
+                                style={{ background: "var(--bsh-clay)", color: "var(--bsh-cream)" }}
+                                data-testid="cta-downloads"
+                            >
+                                Download the kit
+                                <ArrowUpRight size={16} />
+                            </Link>
+                            <Link
                                 to="/logo"
                                 className="inline-flex items-center gap-2 px-7 py-3.5 rounded-sm text-sm font-medium transition-all hover:-translate-y-0.5"
                                 style={{ background: "var(--bsh-navy)", color: "var(--bsh-cream)" }}
@@ -193,9 +202,12 @@ export default function Overview() {
                         ["05", "Voice & Messaging", "/voice"],
                         ["06", "Imagery Style", "/imagery"],
                         ["07", "Social Templates", "/social"],
-                        ["08", "Website Mockup", "/mockup"],
-                        ["09", "Do's & Don'ts", "/guidelines"],
-                        ["⌘", "One-page Sheet", "/sheet"],
+                        ["08", "Home Mockup", "/mockup"],
+                        ["08b", "For Parents Page", "/for-parents"],
+                        ["08c", "For Teachers Page", "/for-teachers"],
+                        ["09", "Brand in Motion", "/motion"],
+                        ["10", "Do's & Don'ts", "/guidelines"],
+                        ["↓", "Downloads", "/downloads"],
                     ].map(([num, label, href]) => (
                         <Link
                             key={label}

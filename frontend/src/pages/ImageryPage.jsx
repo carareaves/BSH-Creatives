@@ -1,80 +1,164 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import SectionHeader from "@/components/SectionHeader";
 import { Schoolhouse } from "@/components/BrandLogo";
-import { BookOpen, Feather, Compass, Coffee, Library, Bookmark } from "lucide-react";
+import { BookOpen, Feather, Compass, Library, Bookmark, Sparkles, RefreshCw } from "lucide-react";
 
-const photos = [
-    {
-        url: "https://images.unsplash.com/photo-1758685733907-42e9651721f5?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1MTN8MHwxfHNlYXJjaHwxfHx0ZWFjaGVyJTIwdHV0b3JpbmclMjBzdHVkZW50fGVufDB8fHx8MTc3ODY5MDkyMXww&ixlib=rb-4.1.0&q=85",
-        caption: "Tutor and student, mid-lesson",
-        size: "row-span-2",
-    },
-    {
-        url: "https://images.pexels.com/photos/5311406/pexels-photo-5311406.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-        caption: "Hands-on workbook study",
-    },
-    {
-        url: "https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=900&q=80",
-        caption: "Books, paper, ink — the tools that work",
-    },
-    {
-        url: "https://images.unsplash.com/photo-1497633762265-9d179a990aa6?auto=format&fit=crop&w=900&q=80",
-        caption: "A library lit by window light",
-    },
-    {
-        url: "https://images.unsplash.com/photo-1488751045188-3c55bbf9a3fa?auto=format&fit=crop&w=900&q=80",
-        caption: "A child reading, quietly absorbed",
-    },
-];
+const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
+
+const FALLBACKS = {
+    "tutor-and-student":
+        "https://images.unsplash.com/photo-1758685733907-42e9651721f5?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1MTN8MHwxfHNlYXJjaHwxfHx0ZWFjaGVyJTIwdHV0b3JpbmclMjBzdHVkZW50fGVufDB8fHx8MTc3ODY5MDkyMXww&ixlib=rb-4.1.0&q=85",
+    "hands-on-workbook":
+        "https://images.pexels.com/photos/5311406/pexels-photo-5311406.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+    "teacher-portrait":
+        "https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=900&q=80",
+    "books-and-paper":
+        "https://images.unsplash.com/photo-1497633762265-9d179a990aa6?auto=format&fit=crop&w=900&q=80",
+    "small-group":
+        "https://images.unsplash.com/photo-1488751045188-3c55bbf9a3fa?auto=format&fit=crop&w=900&q=80",
+    "schoolhouse-exterior":
+        "https://images.unsplash.com/photo-1518621736915-f3b1c41bfd00?auto=format&fit=crop&w=900&q=80",
+};
 
 export default function ImageryPage() {
+    const [photos, setPhotos] = useState([]);
+    const [loading, setLoading] = useState(true);
+    const [regenerating, setRegenerating] = useState(false);
+
+    const fetchPhotos = async () => {
+        try {
+            const res = await fetch(`${BACKEND_URL}/api/photography`);
+            const data = await res.json();
+            setPhotos(data.photos || []);
+        } catch (e) {
+            setPhotos(Object.entries(FALLBACKS).map(([id, fb]) => ({
+                id, caption: id.replace(/-/g, " "), ready: false, url: null,
+            })));
+        } finally {
+            setLoading(false);
+        }
+    };
+
+    useEffect(() => {
+        fetchPhotos();
+        // Poll once after 8s to refresh as background generation completes
+        const t = setTimeout(fetchPhotos, 8000);
+        return () => clearTimeout(t);
+    }, []);
+
+    const regenerate = async () => {
+        setRegenerating(true);
+        try {
+            await fetch(`${BACKEND_URL}/api/photography/generate`, { method: "POST" });
+            setTimeout(fetchPhotos, 4000);
+        } finally {
+            setTimeout(() => setRegenerating(false), 4500);
+        }
+    };
+
+    const readyCount = photos.filter((p) => p.ready).length;
+
     return (
         <div data-testid="imagery-page">
             <SectionHeader
                 num="06 / 09"
                 eyebrow="Imagery &amp; Photography"
-                title="Real rooms. Real people. Real focus."
-                lede="Every image we choose answers one question: does this look like learning that's actually happening? If not, we don't use it. We never use generic stock imagery, screens, or staged smiles."
+                title="Original brand photography."
+                lede="Every image below was generated for Big School House by Gemini Nano Banana — warm window light, hands on paper, real human focus. Stock photography never quite captures the brand. This does."
             />
 
-            {/* Photography Mood Board */}
-            <section className="px-6 md:px-12 lg:px-20 pb-20">
-                <div className="flex items-baseline justify-between mb-10">
-                    <h2 className="font-serif-display text-2xl md:text-3xl">
-                        Photography moodboard
-                    </h2>
-                    <span className="font-mono-brand text-xs opacity-60">
-                        Editorial · Natural Light
-                    </span>
+            {/* AI Photo Grid */}
+            <section className="px-6 md:px-12 lg:px-20 pb-16">
+                <div className="flex items-baseline justify-between mb-8 flex-wrap gap-4">
+                    <div className="flex items-baseline gap-4">
+                        <h2 className="font-serif-display text-2xl md:text-3xl">
+                            AI-rendered brand photography
+                        </h2>
+                        <span
+                            className="inline-flex items-center gap-1.5 tracking-eyebrow"
+                            style={{ color: "var(--bsh-clay)" }}
+                        >
+                            <Sparkles size={11} /> Nano Banana
+                        </span>
+                    </div>
+                    <div className="flex items-center gap-4 font-mono-brand text-xs opacity-70">
+                        <span data-testid="photos-ready-count">
+                            {readyCount}/{photos.length || 6} ready
+                        </span>
+                        <button
+                            onClick={regenerate}
+                            disabled={regenerating}
+                            className="inline-flex items-center gap-1.5 underline underline-offset-4 hover:text-[var(--bsh-clay)] transition disabled:opacity-50"
+                            data-testid="regen-photos-btn"
+                        >
+                            <RefreshCw size={11} className={regenerating ? "animate-spin" : ""} />
+                            {regenerating ? "Generating…" : "Refresh"}
+                        </button>
+                    </div>
                 </div>
 
-                <div className="grid grid-cols-2 md:grid-cols-4 grid-rows-2 gap-4 md:gap-6 auto-rows-[200px] md:auto-rows-[280px]">
-                    {photos.map((p, i) => (
-                        <figure
-                            key={p.url}
-                            className={`relative overflow-hidden rounded-sm swatch-shadow group ${
-                                i === 0 ? "col-span-2 row-span-2" : ""
-                            }`}
-                            data-testid={`photo-${i}`}
-                        >
-                            <img
-                                src={p.url}
-                                alt={p.caption}
-                                className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
-                                loading="lazy"
-                            />
-                            <figcaption
-                                className="absolute left-3 bottom-3 right-3 px-3 py-2 rounded-sm font-mono-brand text-[0.65rem] tracking-wider opacity-0 group-hover:opacity-100 transition-opacity"
-                                style={{
-                                    background: "rgba(253,251,247,0.92)",
-                                    color: "var(--bsh-navy)",
-                                }}
+                <div className="grid grid-cols-2 md:grid-cols-3 gap-4 md:gap-6 auto-rows-[260px] md:auto-rows-[320px]">
+                    {(loading ? Array.from({ length: 6 }, (_, i) => ({ id: `loading-${i}` })) : photos).map((p, i) => {
+                        const src = p.ready
+                            ? `${BACKEND_URL}${p.url}`
+                            : FALLBACKS[p.id];
+                        return (
+                            <figure
+                                key={p.id}
+                                className={`relative overflow-hidden rounded-sm swatch-shadow group ${
+                                    i === 0 ? "col-span-2 row-span-1 md:row-span-2 md:row-end-3" : ""
+                                }`}
+                                data-testid={`ai-photo-${p.id}`}
                             >
-                                {p.caption}
-                            </figcaption>
-                        </figure>
-                    ))}
+                                {src ? (
+                                    <img
+                                        src={src}
+                                        alt={p.caption || ""}
+                                        className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                                        loading="lazy"
+                                    />
+                                ) : (
+                                    <div
+                                        className="w-full h-full flex items-center justify-center"
+                                        style={{ background: "var(--bsh-cream-deep)" }}
+                                    >
+                                        <div className="animate-pulse opacity-60">
+                                            <Schoolhouse size={42} color="var(--bsh-navy)" />
+                                        </div>
+                                    </div>
+                                )}
+
+                                {/* Caption */}
+                                {p.caption && (
+                                    <figcaption
+                                        className="absolute left-3 bottom-3 right-3 px-3 py-2 rounded-sm flex items-center justify-between font-mono-brand text-[0.62rem] tracking-wider opacity-0 group-hover:opacity-100 transition-opacity"
+                                        style={{
+                                            background: "rgba(253,251,247,0.92)",
+                                            color: "var(--bsh-navy)",
+                                        }}
+                                    >
+                                        <span>{p.caption}</span>
+                                        {p.ready && (
+                                            <span
+                                                className="px-2 py-0.5 rounded-full text-[0.55rem]"
+                                                style={{ background: "var(--bsh-clay)", color: "var(--bsh-cream)" }}
+                                            >
+                                                AI
+                                            </span>
+                                        )}
+                                    </figcaption>
+                                )}
+                            </figure>
+                        );
+                    })}
                 </div>
+
+                <p className="mt-6 text-sm opacity-70 max-w-2xl">
+                    Photos are generated server-side on first boot and cached. If any image
+                    above is still loading or using a stock fallback, hit <em>Refresh</em>{" "}
+                    above — generation runs in the background and completes within a few
+                    minutes.
+                </p>
             </section>
 
             {/* Style Principles */}

@@ -9,7 +9,11 @@ import VoicePage from "@/pages/VoicePage";
 import ImageryPage from "@/pages/ImageryPage";
 import SocialPage from "@/pages/SocialPage";
 import MockupPage from "@/pages/MockupPage";
+import ForParentsPage from "@/pages/ForParentsPage";
+import ForTeachersPage from "@/pages/ForTeachersPage";
+import MotionPage from "@/pages/MotionPage";
 import GuidelinesPage from "@/pages/GuidelinesPage";
+import DownloadsPage from "@/pages/DownloadsPage";
 import SheetPage from "@/pages/SheetPage";
 
 function App() {
@@ -26,7 +30,11 @@ function App() {
                         <Route path="/imagery" element={<ImageryPage />} />
                         <Route path="/social" element={<SocialPage />} />
                         <Route path="/mockup" element={<MockupPage />} />
+                        <Route path="/for-parents" element={<ForParentsPage />} />
+                        <Route path="/for-teachers" element={<ForTeachersPage />} />
+                        <Route path="/motion" element={<MotionPage />} />
                         <Route path="/guidelines" element={<GuidelinesPage />} />
+                        <Route path="/downloads" element={<DownloadsPage />} />
                     </Route>
                     <Route path="/sheet" element={<SheetPage />} />
                 </Routes>

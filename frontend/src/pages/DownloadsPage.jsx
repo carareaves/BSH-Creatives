@@ -1,0 +1,163 @@
+import React, { useState } from "react";
+import SectionHeader from "@/components/SectionHeader";
+import { Download, FileText, FileImage, FileBox, Check, Loader2 } from "lucide-react";
+
+const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
+
+const downloads = [
+    {
+        key: "logo-zip",
+        url: `${BACKEND_URL}/api/download/logo-zip`,
+        filename: "BigSchoolHouse_LogoSystem_v1.zip",
+        icon: FileBox,
+        title: "Logo System — Complete Bundle",
+        format: "ZIP · 44 files",
+        size: "~1 MB",
+        contents: [
+            "10 logo variants × 4 formats (SVG, PNG, JPEG, GIF)",
+            "Adobe Swatch Exchange .ase color file",
+            "Plain-text palette (HEX, RGB)",
+            "Fonts README with Google Fonts links",
+            "Usage notes & file-naming guide",
+        ],
+        accent: "var(--bsh-clay)",
+    },
+    {
+        key: "kit-pdf",
+        url: `${BACKEND_URL}/api/download/brand-kit-pdf`,
+        filename: "BigSchoolHouse_BrandIdentityKit_v1.pdf",
+        icon: FileText,
+        title: "Full Brand Kit — PDF",
+        format: "PDF · 9 spreads",
+        size: "~100 KB",
+        contents: [
+            "Cover, Mission & Vision, Logo System",
+            "Color Palette with hex codes",
+            "Typography specimens (Fraunces · DM Sans)",
+            "Voice, taglines & key messages",
+            "Imagery principles & brand rules",
+        ],
+        accent: "var(--bsh-navy)",
+    },
+    {
+        key: "kit-pptx",
+        url: `${BACKEND_URL}/api/download/brand-kit-pptx`,
+        filename: "BigSchoolHouse_BrandIdentityKit_v1.pptx",
+        icon: FileImage,
+        title: "Full Brand Kit — PowerPoint",
+        format: "PPTX · 9 slides · 16:9",
+        size: "~165 KB",
+        contents: [
+            "Editable Microsoft PowerPoint deck",
+            "All logo variants embedded as images",
+            "Color, typography & messaging slides",
+            "Drop-in ready for investor decks or onboarding",
+            "Use as a template for derivative presentations",
+        ],
+        accent: "var(--bsh-sage)",
+    },
+];
+
+function DownloadCard({ d }) {
+    const [state, setState] = useState("idle"); // idle | downloading | done
+    const Icon = d.icon;
+
+    const handle = async () => {
+        setState("downloading");
+        try {
+            const res = await fetch(d.url);
+            const blob = await res.blob();
+            const link = document.createElement("a");
+            link.href = URL.createObjectURL(blob);
+            link.download = d.filename;
+            document.body.appendChild(link);
+            link.click();
+            link.remove();
+            setState("done");
+            setTimeout(() => setState("idle"), 2500);
+        } catch (e) {
+            setState("idle");
+        }
+    };
+
+    return (
+        <article
+            className="p-8 md:p-10 rounded-sm hover-lift flex flex-col"
+            style={{ background: "var(--bsh-cream)", border: "1px solid var(--bsh-rule)" }}
+            data-testid={`download-card-${d.key}`}
+        >
+            <div className="flex items-start justify-between mb-8">
+                <div
+                    className="w-14 h-14 rounded-sm flex items-center justify-center"
+                    style={{ background: d.accent, color: "var(--bsh-cream)" }}
+                >
+                    <Icon size={22} strokeWidth={1.5} />
+                </div>
+                <div className="text-right">
+                    <div className="font-mono-brand text-[0.7rem] opacity-60">{d.format}</div>
+                    <div className="font-mono-brand text-[0.7rem] opacity-50">{d.size}</div>
+                </div>
+            </div>
+
+            <h3 className="font-serif-display text-2xl leading-tight mb-4">{d.title}</h3>
+            <ul className="space-y-1.5 text-sm opacity-80 mb-8 flex-1">
+                {d.contents.map((c) => (
+                    <li key={c} className="flex gap-2 items-start">
+                        <span className="font-mono-brand text-[0.65rem] opacity-50 pt-1">—</span>
+                        <span>{c}</span>
+                    </li>
+                ))}
+            </ul>
+
+            <button
+                onClick={handle}
+                disabled={state === "downloading"}
+                className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-sm text-sm font-medium transition-all hover:-translate-y-0.5 disabled:opacity-70"
+                style={{ background: "var(--bsh-navy)", color: "var(--bsh-cream)" }}
+                data-testid={`download-btn-${d.key}`}
+            >
+                {state === "downloading" && <><Loader2 size={14} className="animate-spin" /> Preparing…</>}
+                {state === "done" && <><Check size={14} /> Saved to downloads</>}
+                {state === "idle" && <><Download size={14} /> Download</>}
+            </button>
+        </article>
+    );
+}
+
+export default function DownloadsPage() {
+    return (
+        <div data-testid="downloads-page">
+            <SectionHeader
+                num="↓"
+                eyebrow="Downloads"
+                title="Take the brand with you."
+                lede="Every artifact in this kit, packaged for the people who need it. Designers, marketers, social teams, founders — everything is one click away."
+            />
+
+            <section className="px-6 md:px-12 lg:px-20 pb-20">
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    {downloads.map((d) => (
+                        <DownloadCard key={d.key} d={d} />
+                    ))}
+                </div>
+
+                <div
+                    className="mt-16 p-10 rounded-sm flex flex-col md:flex-row gap-6 items-start md:items-center justify-between"
+                    style={{ background: "var(--bsh-navy)", color: "var(--bsh-cream)" }}
+                    data-testid="downloads-fineprint"
+                >
+                    <div>
+                        <div className="tracking-eyebrow text-[var(--bsh-clay)] mb-2">A note</div>
+                        <p className="font-serif-display text-2xl max-w-xl leading-snug">
+                            All files are generated fresh on each download — straight from
+                            the master SVG sources used on this microsite.
+                        </p>
+                    </div>
+                    <div className="font-mono-brand text-[0.7rem] opacity-60 text-right whitespace-nowrap">
+                        v1.0 · Feb 2026
+                    </div>
+                </div>
+            </section>
+        </div>
+    );
+}

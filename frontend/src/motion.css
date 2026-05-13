@@ -1,0 +1,105 @@
+/* Big School House — Motion presets */
+
+/* === Brand reel — full screen sequenced cards === */
+.reel-stage {
+    position: absolute;
+    inset: 0;
+}
+.reel-card {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    padding: 0 4rem;
+    opacity: 0;
+    animation: reel-card-cycle 12s infinite cubic-bezier(0.2, 0.7, 0.2, 1);
+    will-change: opacity, transform;
+}
+.reel-card-4 {
+    align-items: center;
+    text-align: center;
+}
+.reel-card-1 {
+    animation-delay: 0s;
+}
+.reel-card-2 {
+    animation-delay: 3s;
+}
+.reel-card-3 {
+    animation-delay: 6s;
+}
+.reel-card-4 {
+    animation-delay: 9s;
+}
+@keyframes reel-card-cycle {
+    0% {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    8%,
+    22% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+    30%,
+    100% {
+        opacity: 0;
+        transform: translateY(-12px);
+    }
+}
+
+/* === Preset: fade & rise (loops on hover) === */
+.motion-preset-fade-up > * {
+    animation: preset-fade-up 1.3s cubic-bezier(0.2, 0.7, 0.2, 1) infinite;
+}
+@keyframes preset-fade-up {
+    0%,
+    100% {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    20%,
+    70% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* === Preset: letter rise === */
+.letter-rise {
+    opacity: 0;
+    transform: translateY(20px);
+    animation: letter-rise 2.4s cubic-bezier(0.2, 0.7, 0.2, 1) infinite;
+}
+@keyframes letter-rise {
+    0%,
+    100% {
+        opacity: 0;
+        transform: translateY(18px);
+    }
+    25%,
+    70% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* === Preset: rule draw === */
+.motion-preset-rule .rule-line {
+    width: 0;
+    height: 1.5px;
+    background: var(--bsh-clay);
+    animation: rule-draw 2.4s cubic-bezier(0.2, 0.7, 0.2, 1) infinite;
+}
+@keyframes rule-draw {
+    0%,
+    100% {
+        width: 0;
+    }
+    30%,
+    75% {
+        width: 80px;
+    }
+}
