@@ -144,6 +144,21 @@ a:hover { color: var(--bsh-clay); }
 .hero-stat .num { font-family: 'Fraunces', serif; font-size: 2.25rem; color: var(--bsh-navy); display:block; line-height: 1; margin-bottom: 6px; }
 .hero-stat .lbl { font-size: 0.78rem; letter-spacing: .15em; text-transform: uppercase; color: var(--bsh-mute); }
 
+.hero-values {
+  display: grid; grid-template-columns: 1fr; gap: 1.75rem; margin-top: 3rem;
+  padding-top: 2rem; border-top: 1px solid var(--bsh-rule);
+}
+@media (min-width: 768px) {
+  .hero-values { grid-template-columns: repeat(3, 1fr); gap: 2rem; }
+}
+.hero-value h4 {
+  font-family: 'Fraunces', serif; font-size: 1.1rem; font-weight: 500;
+  color: var(--bsh-navy); margin: 0 0 0.4rem; line-height: 1.25;
+}
+.hero-value p {
+  font-size: 0.92rem; line-height: 1.55; color: var(--bsh-navy-80); margin: 0;
+}
+
 /* ===== SECTIONS ===== */
 section { padding: 5rem 0; }
 @media (min-width: 768px) { section { padding: 7rem 0; } }
